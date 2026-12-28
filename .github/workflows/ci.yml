@@ -1,0 +1,46 @@
+name: CI & Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web-and-tests:
+    name: Typecheck, Unit Tests & Web Builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:website
+
+  android-build:
+    name: Android Capacitor & Gradle Check
+    runs-on: ubuntu-latest
+    needs: web-and-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+      - name: Build Android Debug APK & Release AAB
+        working-directory: android
+        run: ./gradlew assembleDebug bundleRelease --no-daemon

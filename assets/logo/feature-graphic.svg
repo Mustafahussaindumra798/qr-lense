@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" fill="none">
+  <defs>
+    <linearGradient id="fgBg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1C30"/>
+      <stop offset="55%" stop-color="#004AC6"/>
+      <stop offset="100%" stop-color="#00569C"/>
+    </linearGradient>
+    <linearGradient id="logoBox" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#004AC6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="500" fill="url(#fgBg)"/>
+  <circle cx="880" cy="90" r="220" fill="#2563EB" fill-opacity="0.22"/>
+  <circle cx="140" cy="430" r="180" fill="#ADC6FF" fill-opacity="0.1"/>
+
+  <!-- Subtle Grid Dots -->
+  <rect x="64" y="64" width="896" height="372" rx="36" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+
+  <!-- App Icon -->
+  <g transform="translate(116, 155)">
+    <rect width="190" height="190" rx="44" fill="url(#logoBox)" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3"/>
+    <rect x="38" y="38" width="44" height="44" rx="11" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="53" y="53" width="14" height="14" rx="4" fill="#FFFFFF"/>
+    <rect x="108" y="38" width="44" height="44" rx="11" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="123" y="53" width="14" height="14" rx="4" fill="#ADC6FF"/>
+    <rect x="38" y="108" width="44" height="44" rx="11" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="53" y="123" width="14" height="14" rx="4" fill="#FFFFFF"/>
+    <rect x="104" y="104" width="18" height="18" rx="5" fill="#FFFFFF"/>
+    <rect x="130" y="104" width="22" height="22" rx="6" fill="#ADC6FF"/>
+    <rect x="104" y="130" width="22" height="22" rx="6" fill="#ADC6FF"/>
+    <rect x="134" y="134" width="18" height="18" rx="5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="348" y="220" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">QR Studio</text>
+  <text x="350" y="274" fill="#D8E2FF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="500">Offline QR Generator, Customizer &amp; Scanner</text>
+
+  <!-- Cloudexify Pill -->
+  <rect x="350" y="310" width="338" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="376" y="340" fill="#FFFFFF" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600">Cloudexify • Code Your Future</text>
+</svg>
