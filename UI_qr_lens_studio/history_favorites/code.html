@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VisionQR - History &amp; Favorites</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004883",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-container": "#ebf1ff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#0058be",
+                        "on-secondary": "#ffffff",
+                        "outline": "#737686",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#d4e3ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary-fixed": "#001c39",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary": "#00569c",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-container": "#2170e4",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#196fc0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass-panel { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .swipe-item { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar (Shared Component Logic) -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface-container-highest/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">VisionQR</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Wrapper -->
+<main class="pt-16 pb-24 min-h-screen max-w-7xl mx-auto px-4">
+<!-- Tab Switching Logic Container -->
+<div id="content-area">
+<!-- History Section (Default) -->
+<section class="block" id="history-view">
+<div class="py-stack-lg">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md">History</h2>
+<!-- Search & Filter Area -->
+<div class="sticky top-[64px] bg-background/95 backdrop-blur-md z-40 py-2 space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-14 pl-12 pr-4 rounded-2xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant font-body-md text-body-md" placeholder="Search previous scans..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 px-5 h-9 rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-md transition-all active:scale-95">All</button>
+<button class="flex-shrink-0 px-5 h-9 rounded-full bg-surface-container-highest text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 transition-all active:scale-95">Website</button>
+<button class="flex-shrink-0 px-5 h-9 rounded-full bg-surface-container-highest text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 transition-all active:scale-95">WiFi</button>
+<button class="flex-shrink-0 px-5 h-9 rounded-full bg-surface-container-highest text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 transition-all active:scale-95">Contacts</button>
+<button class="flex-shrink-0 px-5 h-9 rounded-full bg-surface-container-highest text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-variant/50 transition-all active:scale-95">Events</button>
+</div>
+</div>
+<!-- Scan History List -->
+<div class="space-y-3 mt-4">
+<!-- History Item 1 -->
+<div class="relative group overflow-hidden rounded-2xl shadow-sm border border-outline-variant/10">
+<!-- Background Delete Action -->
+<div class="absolute inset-0 bg-error flex items-center justify-end px-6 text-on-error">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<!-- Item Content -->
+<div class="relative bg-surface-container-lowest p-4 flex items-center gap-4 swipe-item translate-x-0 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="handleSwipe(this)">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">language</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">google.com/search?q=visionqr</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Oct 24, 2023 • 2:45 PM</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">star</span>
+</button>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="relative group overflow-hidden rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="absolute inset-0 bg-error flex items-center justify-end px-6 text-on-error">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<div class="relative bg-surface-container-lowest p-4 flex items-center gap-4 swipe-item translate-x-0 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="handleSwipe(this)">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">wifi</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">CoffeeShop_Guest_WiFi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Oct 23, 2023 • 10:12 AM</p>
+</div>
+<button class="text-primary" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined">star</span>
+</button>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="relative group overflow-hidden rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="absolute inset-0 bg-error flex items-center justify-end px-6 text-on-error">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<div class="relative bg-surface-container-lowest p-4 flex items-center gap-4 swipe-item translate-x-0 cursor-pointer hover:bg-surface-container-low transition-colors" onclick="handleSwipe(this)">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">vCard: Alexander Wright</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Oct 22, 2023 • 6:30 PM</p>
+</div>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined">star</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Favorites Section (Hidden initially) -->
+<section class="hidden" id="favorites-view">
+<div class="py-stack-lg">
+<h2 class="font-title-lg text-title-lg text-on-surface mb-stack-md">Favorites</h2>
+<!-- Bento Grid for Large Preview Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Favorite Card 1 -->
+<div class="group bg-surface-container-lowest rounded-3xl p-6 shadow-sm border border-outline-variant/20 hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">wifi</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Home Network</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm">WiFi</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center text-primary" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined">star</span>
+</button>
+</div>
+<div class="aspect-square w-full max-w-[200px] mx-auto bg-white p-4 rounded-2xl border border-outline-variant/10 mb-6 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A highly detailed and minimalist high-fidelity QR code with a custom circular pattern center. The QR code is rendered in deep primary blue against a pristine white background. The style is modern, sharp, and high-contrast, fitting for a premium tech utility app design. Professional studio lighting highlights the paper-like texture of the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTvgUzbw8_ici4to612RNNdLlM9Do1m7tea-CQcMfclur1WEakhf3pf0uZFS1rcU_cgDVSyuqdyZE82Oq-fqjsfY-u80z-tmTNztdt50R9SuvDpbeZPr6E7R5fTLl-Q3F-job7usqWqvI_5lFzzzvbnJlZVkrsMSUu0aYP-0_j0Ga4FrX2U6KWjhJwRHXVCHw0dRo-UpJWjg0nJtvU8pHy73raDy5cOoZquSutwVnKUQH4-_HadfuxLrjLhbeMPiyWtU79l_ZS3_g0"/>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">share</span> Share
+                                </button>
+<button class="w-12 h-12 rounded-2xl bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+<!-- Favorite Card 2 -->
+<div class="group bg-surface-container-lowest rounded-3xl p-6 shadow-sm border border-outline-variant/20 hover:shadow-md transition-all">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">language</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Portfolio Link</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant text-label-sm font-label-sm">Website</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center text-primary" style="font-variation-settings: 'FILL' 1;">
+<span class="material-symbols-outlined">star</span>
+</button>
+</div>
+<div class="aspect-square w-full max-w-[200px] mx-auto bg-white p-4 rounded-2xl border border-outline-variant/10 mb-6 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-contain" data-alt="A sophisticated custom QR code design that integrates a small brand logo in the center. The QR modules are sleek and rounded, colored in a deep navy blue and royal blue gradient. The background is a soft, clean grey with a subtle drop shadow under the QR code to create depth. Modern professional aesthetic for a tech utility dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk5bs22RqfzXy_s-SvonoDGXIJwH9-i9qyue5ZSfbZjlkWBi4HCvi5SCAPynfdTNi3Z7EZ-3QdMMrmC5V3SMbRz8sAnhQYUkT-nXg23BjUrK1uwWKUaSwm73Nr9Sg9dlBfRhbUg4xxkajE8DZUfvCDJiaoYxRYHDgVpo7YAGeZYWomdFm8h8wcaYXy6UkLT71nmuzAq6xamsYD1TDW1jl5BQtOGaEEEAhkOyEaYfSTU3AN9e1a8Ey7dNFucKs-pqXEsAGMxSFJrbnn"/>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">share</span> Share
+                                </button>
+<button class="w-12 h-12 rounded-2xl bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden) -->
+<div class="hidden flex flex-col items-center justify-center py-20 text-center" id="empty-favorites">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[48px] text-outline">star_border</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">No favorites yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-[240px]">Items you star in your history will appear here for quick access.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav Bar (Shared Component Logic) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface/80 dark:bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300" onclick="switchTab('home')">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300" onclick="switchTab('generate')">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-label-sm text-label-sm font-medium">Generate</span>
+</button>
+<!-- ACTIVE: History -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-5 py-1 active:scale-90 transition-all duration-300" id="nav-history" onclick="switchTab('history')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-sm text-label-sm font-bold">History</span>
+</button>
+<!-- OR Favorites (handled by JS toggle) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300" id="nav-favorites" onclick="switchTab('favorites')">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-sm text-label-sm font-medium">Saved</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300" onclick="switchTab('settings')">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-label-sm font-medium">Settings</span>
+</button>
+</nav>
+<!-- Contextual FAB (Hidden on list screens per Shell Logic, but provided for functional consistency if needed) -->
+<div class="fixed bottom-24 right-6 transition-all transform scale-0 duration-300" id="fab-container">
+<button class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-primary to-tertiary text-white shadow-lg flex items-center justify-center active:scale-95">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</button>
+</div>
+<script>
+        function switchTab(tab) {
+            const historyView = document.getElementById('history-view');
+            const favoritesView = document.getElementById('favorites-view');
+            const navHistory = document.getElementById('nav-history');
+            const navFavorites = document.getElementById('nav-favorites');
+
+            // Reset nav styles
+            [navHistory, navFavorites].forEach(btn => {
+                btn.className = "flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300";
+                const icon = btn.querySelector('.material-symbols-outlined');
+                icon.style.fontVariationSettings = "'FILL' 0";
+            });
+
+            if (tab === 'history') {
+                historyView.classList.remove('hidden');
+                favoritesView.classList.add('hidden');
+                navHistory.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-5 py-1 active:scale-90 transition-all duration-300";
+                navHistory.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+            } else if (tab === 'favorites') {
+                historyView.classList.add('hidden');
+                favoritesView.classList.remove('hidden');
+                navFavorites.className = "flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-5 py-1 active:scale-90 transition-all duration-300";
+                navFavorites.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+            }
+            
+            // Log navigation to home/generate/settings for prototype simulation
+            if(['home', 'generate', 'settings'].includes(tab)) {
+                console.log(`Navigating to ${tab}...`);
+                // In a real app, this would route to a different page or view
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Swipe to Delete Simulation
+        function handleSwipe(element) {
+            // Check if already swiped
+            if (element.style.transform === 'translateX(-80px)') {
+                element.style.transform = 'translateX(0px)';
+            } else {
+                element.style.transform = 'translateX(-80px)';
+            }
+        }
+
+        // Close swiped items when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.swipe-item')) {
+                document.querySelectorAll('.swipe-item').forEach(item => {
+                    item.style.transform = 'translateX(0px)';
+                });
+            }
+        }, true);
+    </script>
+</body></html>

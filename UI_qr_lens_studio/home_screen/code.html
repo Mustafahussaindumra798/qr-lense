@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Scan - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004883",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-variant": "#d3e4fe",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "primary-container": "#2563eb",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#dce9ff",
+                    "background": "#f8f9ff",
+                    "on-surface": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary-container": "#ebf1ff",
+                    "primary": "#004ac6",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#fefcff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-primary-container": "#eeefff",
+                    "secondary": "#0058be",
+                    "on-secondary": "#ffffff",
+                    "outline": "#737686",
+                    "surface": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#a4c9ff",
+                    "surface-container": "#e5eeff",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#d4e3ff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-tertiary-fixed": "#001c39",
+                    "inverse-surface": "#213145",
+                    "outline-variant": "#c3c6d7",
+                    "on-surface-variant": "#434655",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "tertiary": "#00569c",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-container": "#2170e4",
+                    "surface-tint": "#0053db",
+                    "tertiary-container": "#196fc0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "margin-tablet": "24px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .fab-shadow {
+            box-shadow: 0 12px 24px -8px rgba(0, 74, 198, 0.4);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface-container-highest/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-7xl mx-auto gap-4">
+<div class="flex-1 max-w-md relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+</div>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search scans or codes" type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high/50 transition-colors active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-4 max-w-7xl mx-auto space-y-stack-lg">
+<!-- Welcome Hero Section -->
+<section class="py-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good Morning</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Ready to capture something new?</p>
+</section>
+<!-- Quick Actions Horizontal Scroll -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-md text-title-md text-on-surface-variant uppercase tracking-wider">Quick Generate</h2>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 hide-scrollbar -mx-4 px-4">
+<!-- Website Card -->
+<button class="flex-none w-28 aspect-square rounded-2xl p-4 flex flex-col items-center justify-center gap-2 bg-primary-container text-on-primary-container shadow-sm active:scale-95 transition-all">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<span class="font-label-lg text-label-lg">Website</span>
+</button>
+<!-- WiFi Card -->
+<button class="flex-none w-28 aspect-square rounded-2xl p-4 flex flex-col items-center justify-center gap-2 bg-surface-container-high text-primary shadow-sm active:scale-95 transition-all">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="wifi">wifi</span>
+</div>
+<span class="font-label-lg text-label-lg">WiFi</span>
+</button>
+<!-- Contact Card -->
+<button class="flex-none w-28 aspect-square rounded-2xl p-4 flex flex-col items-center justify-center gap-2 bg-surface-container-high text-primary shadow-sm active:scale-95 transition-all">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="contact_page">contact_page</span>
+</div>
+<span class="font-label-lg text-label-lg">Contact</span>
+</button>
+<!-- Text Card -->
+<button class="flex-none w-28 aspect-square rounded-2xl p-4 flex flex-col items-center justify-center gap-2 bg-surface-container-high text-primary shadow-sm active:scale-95 transition-all">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="short_text">short_text</span>
+</div>
+<span class="font-label-lg text-label-lg">Text</span>
+</button>
+</div>
+</section>
+<!-- Recent Scans List -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface-variant uppercase tracking-wider">Recent Scans</h2>
+<button class="text-primary font-label-lg text-label-lg hover:underline">View All</button>
+</div>
+<!-- Bento-ish List of Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Item 1 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 group cursor-pointer hover:shadow-md transition-shadow">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high flex items-center justify-center relative overflow-hidden">
+<div class="w-12 h-12 bg-white flex items-center justify-center rounded shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 32px;">qr_code_2</span>
+</div>
+</div>
+<div class="ml-4 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Coffee Shop Menu</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">https://cafe.lumina.scan/menu</p>
+<span class="font-label-sm text-label-sm text-outline mt-1 block">2 mins ago • URL</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 group cursor-pointer hover:shadow-md transition-shadow">
+<div class="w-16 h-16 rounded-xl bg-secondary-fixed flex items-center justify-center relative overflow-hidden">
+<div class="w-12 h-12 bg-white flex items-center justify-center rounded shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">wifi</span>
+</div>
+</div>
+<div class="ml-4 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Home Network</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">SSID: Guest_Lumina_5G</p>
+<span class="font-label-sm text-label-sm text-outline mt-1 block">1 hour ago • WiFi</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 group cursor-pointer hover:shadow-md transition-shadow">
+<div class="w-16 h-16 rounded-xl bg-tertiary-fixed-dim flex items-center justify-center relative overflow-hidden">
+<div class="w-12 h-12 bg-white flex items-center justify-center rounded shadow-sm">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 32px;">person_add</span>
+</div>
+</div>
+<div class="ml-4 flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Alex Rivera</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Product Designer</p>
+<span class="font-label-sm text-label-sm text-outline mt-1 block">Yesterday • Contact</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- High-End Visual Card -->
+<section class="mt-8">
+<div class="relative w-full h-48 rounded-3xl overflow-hidden shadow-lg group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700" data-alt="A clean, minimalist high-tech scanning laboratory scene with soft volumetric lighting and a blue-to-white gradient color scheme. The aesthetic is extremely modern and professional, suggesting speed and high precision digital scanning. Glowing particles and data streams flow subtly through the background air." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6DfPBZvBkX-fdmojcJhBPwTPvhIQvMU2_WxWkCALWxgOrkbdTjErbsa9umIAIdkXaH8gNydutDDLyIQKjU3KEcdx7HlnH1D3-AAGm-PXqurVVXdw6AWxpYZyYuOA4pglfyKoDwud20Ljm93FAVNvDi-ulbsoe0fQedai-My4UW3Hsdhggx3URMoIEEO8ZYyP8lo4XPmuJbhp0_8R_V6Hg12DY1pldjs1CAipmSzYPZpKBkhYUqumDkYYS--fzog6DFWUlsBSh8-yv')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex flex-col justify-center px-8 text-white">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Sync Devices</h2>
+<p class="font-body-md text-body-md opacity-90 max-w-xs">Access your scanning history across all your professional workstations.</p>
+<button class="mt-4 w-fit px-6 py-2 bg-white text-primary rounded-full font-label-lg text-label-lg active:scale-95 transition-all">Get Started</button>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Centered prominence -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50">
+<button class="w-20 h-20 bg-gradient-to-br from-primary to-secondary text-on-primary rounded-3xl fab-shadow flex flex-col items-center justify-center group active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined text-[32px]" data-icon="qr_code_scanner" style="font-variation-settings: 'wght' 600;">qr_code_scanner</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase tracking-widest font-bold">Scan</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface/80 dark:bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<!-- Home Active -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-5 py-1 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm font-medium">Home</span>
+</button>
+<!-- Generate -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+<span class="font-label-sm text-label-sm font-medium">Generate</span>
+</button>
+<!-- Spacer for FAB -->
+<div class="w-16"></div>
+<!-- History -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm font-medium">History</span>
+</button>
+<!-- Settings -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm font-medium">Settings</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.opacity = '0.7';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.opacity = '1';
+            });
+        });
+
+        // Search Focus Effect
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+    </script>
+</body></html>

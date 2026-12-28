@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Scan - Status States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004883",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-container": "#ebf1ff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#0058be",
+                        "on-secondary": "#ffffff",
+                        "outline": "#737686",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#d4e3ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary-fixed": "#001c39",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary": "#00569c",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-container": "#2170e4",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#196fc0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gradient-button {
+            background: linear-gradient(135deg, #004ac6 0%, #00569c 100%);
+        }
+        .scan-laser {
+            height: 2px;
+            background: #004ac6;
+            box-shadow: 0 0 15px #004ac6;
+            animation: laserMove 2s ease-in-out infinite;
+        }
+        @keyframes laserMove {
+            0%, 100% { top: 0%; }
+            50% { top: 100%; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface-container-highest/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-4 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="qr_code_scanner">qr_code_scanner</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">VisionQR</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high/50 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 max-w-lg mx-auto space-y-12">
+<!-- 1. INVALID QR ALERT STATE -->
+<section class="space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-label-lg font-label-lg text-outline uppercase tracking-wider">Alert State</span>
+</div>
+<div class="relative overflow-hidden p-4 rounded-xl bg-error-container border border-error/10 flex items-center gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+<div class="bg-error text-on-error w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-error-container">Invalid QR Code</h3>
+<p class="text-body-md text-on-error-container/80">This code format is not supported or the data is corrupted. Please try scanning a different code.</p>
+</div>
+<button class="p-2 text-on-error-container/60 hover:text-on-error-container">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</section>
+<!-- 2. EMPTY STATE: NO HISTORY -->
+<section class="space-y-6 py-8">
+<div class="flex flex-col items-center text-center space-y-6">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Atmospheric Background for Illustration -->
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative w-full h-full glass-panel rounded-3xl border border-white/40 shadow-sm flex flex-col items-center justify-center p-8 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 scan-laser opacity-20"></div>
+<div class="relative">
+<span class="material-symbols-outlined text-[80px] text-primary/20" data-icon="history">history</span>
+<div class="absolute -bottom-2 -right-2 bg-surface-container-high rounded-full p-2 border-2 border-surface">
+<span class="material-symbols-outlined text-primary" data-icon="search_off">search_off</span>
+</div>
+</div>
+<div class="mt-8 space-y-2 opacity-30 w-full px-4">
+<div class="h-2 bg-outline-variant rounded-full w-3/4 mx-auto"></div>
+<div class="h-2 bg-outline-variant rounded-full w-1/2 mx-auto"></div>
+</div>
+</div>
+</div>
+<div class="space-y-2 px-6">
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold">No History</h2>
+<p class="text-body-lg text-on-surface-variant max-w-xs">Your scanned QR codes will appear here for easy access later. Ready to capture your first one?</p>
+</div>
+<button class="gradient-button text-on-primary px-8 py-4 rounded-xl font-label-lg text-label-lg flex items-center gap-3 shadow-lg shadow-primary/20 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+                    Start Scanning
+                </button>
+</div>
+</section>
+<!-- 3. ERROR STATE: CAMERA PERMISSION -->
+<section class="space-y-6 py-8">
+<div class="glass-panel p-8 rounded-[32px] border border-outline-variant/20 shadow-sm flex flex-col items-center text-center">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="videocam_off">videocam_off</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold mb-3">Camera Permission Required</h2>
+<p class="text-body-md text-on-surface-variant mb-8 px-4 leading-relaxed">
+                    To scan QR codes and barcodes, Lumina Scan needs access to your device camera. This permission is only used during active scanning sessions.
+                </p>
+<div class="w-full space-y-3">
+<button class="w-full gradient-button text-on-primary py-4 rounded-2xl font-label-lg text-label-lg active:scale-[0.98] transition-all shadow-md">
+                        Grant Permission
+                    </button>
+<button class="w-full bg-surface-container-low text-primary py-4 rounded-2xl font-label-lg text-label-lg hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+                        Open Settings
+                    </button>
+</div>
+<div class="mt-8 flex items-center gap-2 text-label-sm text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                    Your privacy is our priority
+                </div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-20 bg-surface/80 dark:bg-surface-container-lowest/80 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0px_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm font-medium">Home</span>
+</a>
+<!-- Generate -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+<span class="font-label-sm text-label-sm font-medium">Generate</span>
+</a>
+<!-- History (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-5 py-1 transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-sm text-label-sm font-medium">History</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant/50 transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button, a');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    let x = e.clientX - e.target.offsetLeft;
+                    let y = e.clientY - e.target.offsetTop;
+                    let ripples = document.createElement('span');
+                    ripples.style.left = x + 'px';
+                    ripples.style.top = y + 'px';
+                    // This is just a placeholder for potential ripple logic if needed
+                });
+            });
+        });
+    </script>
+</body></html>

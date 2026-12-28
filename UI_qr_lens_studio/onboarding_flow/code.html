@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Lumina Scan Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004883",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-container": "#ebf1ff",
+                        "primary": "#004ac6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fefcff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-container": "#eeefff",
+                        "secondary": "#0058be",
+                        "on-secondary": "#ffffff",
+                        "outline": "#737686",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#a4c9ff",
+                        "surface-container": "#e5eeff",
+                        "surface-bright": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#d4e3ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-tertiary-fixed": "#001c39",
+                        "inverse-surface": "#213145",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary": "#00569c",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-container": "#2170e4",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#196fc0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "margin-tablet": "24px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "0", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .onboarding-container {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .onboarding-container::-webkit-scrollbar {
+            display: none;
+        }
+        .onboarding-page {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .scanner-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #004ac6, transparent);
+            box-shadow: 0 0 8px #004ac6;
+            animation: scan 2.5s infinite ease-in-out;
+        }
+        @keyframes scan {
+            0%, 100% { top: 0%; opacity: 0; }
+            10%, 90% { opacity: 1; }
+            50% { top: 100%; }
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background-color: rgba(248, 249, 255, 0.7);
+        }
+        .active-dot {
+            width: 24px;
+            background-color: #004ac6;
+            transition: all 0.3s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased overflow-hidden">
+<!-- Top Navigation (Skip) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-end px-margin-mobile py-6">
+<button class="px-4 py-2 text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high/50 rounded-full transition-colors active:scale-95" id="skipBtn">
+            Skip
+        </button>
+</nav>
+<!-- Main Content Flow -->
+<main class="h-screen w-full flex onboarding-container overflow-x-auto transition-transform duration-500 ease-out" id="slider">
+<!-- Screen 1: Fast QR Scanner -->
+<section class="onboarding-page h-full flex flex-col items-center justify-center px-margin-mobile">
+<div class="w-full max-w-sm flex flex-col items-center text-center">
+<!-- Visual Anchor -->
+<div class="relative w-72 h-72 mb-12 flex items-center justify-center bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/10 group">
+<div class="absolute inset-8 border-2 border-primary/20 rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover opacity-80" data-alt="A close-up, high-quality photograph of a smartphone's viewfinder scanning a sleek, minimalist QR code. The scene is set in a bright, modern studio with soft blue ambient lighting. The UI elements on the phone screen follow Material Design 3 guidelines with rounded corners and a vibrant blue scan line. The overall aesthetic is professional, fast, and high-tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-qQ5-vW-f8EHMTJhKE3i-DFr_V-LaL9mDCZJK32jN896QkW1Cq-hu3Rf6tegzfcBdk6gmJVGnFyp4mqCvwqO3k5w1Q9_3yITrx8ICPA00sz_gTnfbxfijGLU4C8QGAPJHglI4L25jVy_0Gfo9IeUqcKHcMifreyyf2__5d6cb3zD27hvjvIvtRt2fCIaW-HWteymqj0dj_-lLo9M1yTS_F9MO3hLWG06nUbX2jfjYsITMw5llGO-3RPcsFOmKbYFi9mB05ywXgvSk"/>
+<!-- Scan Animation -->
+<div class="scanner-line absolute w-full z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-6xl opacity-30">qr_code_2</span>
+</div>
+</div>
+<!-- Decorative floating icons -->
+<div class="absolute -top-4 -right-4 p-4 bg-primary-container text-on-primary-container rounded-2xl shadow-lg animate-bounce">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-md">Fast QR Scanner</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px]">Scan any QR or Barcode in milliseconds with our high-speed engine.</p>
+</div>
+</section>
+<!-- Screen 2: Create QR Codes -->
+<section class="onboarding-page h-full flex flex-col items-center justify-center px-margin-mobile">
+<div class="w-full max-w-sm flex flex-col items-center text-center">
+<!-- Visual Anchor -->
+<div class="relative w-72 h-72 mb-12 flex items-center justify-center bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/10"></div>
+<div class="relative z-10 w-48 h-48 p-4 bg-white rounded-2xl shadow-xl flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="A professional 3D render of a custom QR code being generated. The QR code is styled with rounded pixels and a subtle gradient of blue and navy. Surrounding the QR code are floating glassmorphic UI elements showing options like 'WiFi', 'URL', and 'Contact'. The background is a clean, bright white space with soft, cinematic lighting, emphasizing a premium utility tool experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_XPE3Uoo_ongF4aqN8I7GFbZ1ELDIbYcXyogHSrLdFFfkvFDHOWhfuYuIlpT2Af3wqKg376GSiYMqHgCrzBx6wt3lndRusEFwhnDfXjGG4LaBGteCwcAn0UGh3hXfDHr9TBX_5XJXGOU6DzAyLz3irgG1F7usQgFnkCV3VY8PtmfJEEhNWGdYkRf-5q690nLbhNd4prHBGEOPGw2sQtQoVDfOkr8-WGNuXVkEMGZHbh1p8OeL9sgJNNusJ4iTFsPbhFtB38siugJ1"/>
+</div>
+<!-- UI Elements Floating -->
+<div class="absolute bottom-6 left-6 p-3 bg-secondary-container text-on-secondary-container rounded-xl shadow-md rotate-[-6deg] flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+<span class="text-xs font-bold">WiFi Code</span>
+</div>
+<div class="absolute top-10 right-4 p-3 bg-tertiary-container text-on-tertiary-container rounded-xl shadow-md rotate-[8deg] flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">language</span>
+<span class="text-xs font-bold">Website</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-md">Create QR Codes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px]">Generate custom QR codes for websites, WiFi, contacts, and more.</p>
+</div>
+</section>
+<!-- Screen 3: 100% Offline -->
+<section class="onboarding-page h-full flex flex-col items-center justify-center px-margin-mobile">
+<div class="w-full max-w-sm flex flex-col items-center text-center">
+<!-- Visual Anchor -->
+<div class="relative w-72 h-72 mb-12 flex items-center justify-center bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/10">
+<div class="relative w-56 h-56 flex items-center justify-center">
+<!-- Protective Shields -->
+<div class="absolute inset-0 border-2 border-primary/10 rounded-full animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-8 border-2 border-secondary/10 rounded-full animate-[spin_7s_linear_infinite_reverse]"></div>
+<div class="relative z-10 bg-primary-container text-on-primary-container p-10 rounded-full shadow-2xl">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<!-- Floating security chips -->
+<div class="absolute -bottom-2 right-12 bg-white px-4 py-2 rounded-full border border-outline-variant/20 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600 text-sm">lock</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">On-Device Only</span>
+</div>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-md">100% Offline</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px]">Your data stays on your device. Secure, private, and fully offline.</p>
+</div>
+</section>
+</main>
+<!-- Bottom Controls -->
+<footer class="fixed bottom-0 left-0 w-full px-margin-mobile pb-12 pt-8 flex flex-col items-center glass-effect border-t border-outline-variant/10">
+<!-- Pagination Dots -->
+<div class="flex gap-2 mb-stack-lg" id="pagination">
+<div class="h-2 w-2 rounded-full bg-outline-variant active-dot" data-index="0"></div>
+<div class="h-2 w-2 rounded-full bg-outline-variant" data-index="1"></div>
+<div class="h-2 w-2 rounded-full bg-outline-variant" data-index="2"></div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full max-w-sm">
+<button class="w-full h-14 bg-primary text-on-primary font-title-md text-title-md rounded-2xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-[0.98]" id="nextBtn">
+<span>Next</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="hidden w-full h-14 bg-gradient-to-r from-primary to-secondary text-on-primary font-title-md text-title-md rounded-2xl shadow-xl shadow-primary/25 flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.98]" id="getStartedBtn">
+<span>Get Started</span>
+<span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</footer>
+<script>
+        const slider = document.getElementById('slider');
+        const nextBtn = document.getElementById('nextBtn');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const dots = document.querySelectorAll('#pagination > div');
+        let currentIndex = 0;
+
+        const updateUI = (index) => {
+            // Update dots
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active-dot');
+                    dot.classList.remove('w-2', 'bg-outline-variant');
+                } else {
+                    dot.classList.remove('active-dot');
+                    dot.classList.add('w-2', 'bg-outline-variant');
+                }
+            });
+
+            // Update buttons
+            if (index === 2) {
+                nextBtn.classList.add('hidden');
+                getStartedBtn.classList.remove('hidden');
+                skipBtn.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                nextBtn.classList.remove('hidden');
+                getStartedBtn.classList.add('hidden');
+                skipBtn.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        };
+
+        const scrollToPage = (index) => {
+            slider.scrollTo({
+                left: slider.clientWidth * index,
+                behavior: 'smooth'
+            });
+            currentIndex = index;
+            updateUI(index);
+        };
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < 2) {
+                scrollToPage(currentIndex + 1);
+            }
+        });
+
+        skipBtn.addEventListener('click', () => {
+            scrollToPage(2);
+        });
+
+        getStartedBtn.addEventListener('click', () => {
+            // Simulation of finishing onboarding
+            document.body.classList.add('opacity-0');
+            setTimeout(() => {
+                alert('Welcome to Lumina Scan!');
+                document.body.classList.remove('opacity-0');
+                scrollToPage(0);
+            }, 500);
+        });
+
+        // Listen for manual scrolls
+        slider.addEventListener('scroll', () => {
+            const newIndex = Math.round(slider.scrollLeft / slider.clientWidth);
+            if (newIndex !== currentIndex) {
+                currentIndex = newIndex;
+                updateUI(currentIndex);
+            }
+        });
+
+        // Initial setup
+        updateUI(0);
+    </script>
+</body></html>
