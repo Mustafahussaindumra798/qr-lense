@@ -2,7 +2,7 @@
 
 ## Overview
 
-The public website (`website/`) is built with Vite (`npm run build:website`) into `dist-website/` and deployed automatically via `.github/workflows/pages.yml` on every push to `main`.
+The public website (`docs/`) is built with Vite (`npm run build:website`) into `dist-website/` and deployed automatically via `.github/workflows/pages.yml` on every push to `main`. It can also be served directly from `docs/` if using branch-based GitHub Pages.
 
 ## Pages Included
 
